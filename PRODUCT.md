@@ -1,15 +1,14 @@
-# PRODUCT.md — Reflec Beat Simulator
+# PRODUCT.md — REFLEC M
 
 ## What this is
 
-A fan-made rhythm game for Android tablets, inspired by Konami's arcade game
-Reflec Beat (2010–2020). The original was discontinued and its online services
+A personal-use rhythm game for the Lenovo Legion Tab Y700 Gen 4, using an original implementation inspired by the touch rhythm genre. The original was discontinued and its online services
 shut down; this project exists to make that style of gameplay playable again on
 a consumer touchscreen device.
 
 ## Who it's for
 
-- Primary: the project owner, playing on a Samsung Galaxy Tab.
+- Primary: the project owner, playing in portrait mode on a Lenovo Legion Tab Y700 Gen 4.
 - Secondary: rhythm game fans who own the APK and want to author their own charts.
 
 ## The core experience

@@ -68,9 +68,9 @@ namespace ReflecBeatSimulator.Gameplay
             SetText(_goodText, score.GoodCount.ToString());
             SetText(_missText, score.MissCount.ToString());
             SetText(_syncText, syncReport != null
-                ? $"Sync Check: max Δ {syncReport.MaxTimingDeltaMs:F1} ms, " +
+                ? $"싱크 확인: 최대 Δ {syncReport.MaxTimingDeltaMs:F1} ms, " +
                   $"drift {syncReport.MaxClockDriftMs:F1} ms, misses {syncReport.MissedNotes}, " +
-                  $"{(syncReport.IsWithinTarget() ? "WITHIN TARGET" : "OUTSIDE TARGET")}"
+                  $"{(syncReport.IsWithinTarget() ? "정상 범위" : "범위 초과")}"
                 : string.Empty);
 
             PopGrade();
@@ -81,10 +81,10 @@ namespace ReflecBeatSimulator.Gameplay
         {
             switch (outcome)
             {
-                case DuelOutcome.Win: return "You win";
-                case DuelOutcome.Lose: return "You lose";
-                case DuelOutcome.Draw: return "Draw";
-                default: return score.MissCount == 0 ? "Full combo" : "Song complete";
+                case DuelOutcome.Win: return "승리";
+                case DuelOutcome.Lose: return "패배";
+                case DuelOutcome.Draw: return "무승부";
+                default: return score.MissCount == 0 ? "풀 콤보" : "플레이 완료";
             }
         }
 

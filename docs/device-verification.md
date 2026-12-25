@@ -16,15 +16,15 @@ that cannot be verified without hardware.
 ## 0. Install
 
 ```sh
-adb install -r Build/Android/reflec-beat-simulator.apk
+adb install -r Build/Android/reflec-m.apk
 ```
 
-(Or copy the APK to the tablet and sideload.) Launch "Reflec Beat Simulator".
+(Or copy the APK to the tablet and sideload.) Launch "REFLEC M".
 
 ## 1. Smoke checks (2 minutes)
 
 - [ ] App launches directly into landscape and **stays in landscape** when the
-      tablet is rotated (orientation is locked to LandscapeLeft).
+      tablet is rotated (orientation is locked to portrait-first AutoRotation).
 - [ ] Chart select loads; all bundled charts appear; high-score labels show.
 - [ ] Start a chart: notes scroll, music plays, judgments register.
 - [ ] Screen does not dim or sleep mid-song (`Screen.sleepTimeout = NeverSleep`).

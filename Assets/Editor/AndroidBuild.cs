@@ -20,10 +20,10 @@ namespace ReflecBeatSimulator.EditorTools
     public static class AndroidBuild
     {
         /// <summary>APK output path, relative to the project root (gitignored).</summary>
-        public const string ApkPath = "Build/Android/reflec-beat-simulator.apk";
+        public const string ApkPath = "Build/Android/reflec-m.apk";
 
         /// <summary>Emulator dev APK output path. Never ship this file.</summary>
-        public const string EmulatorApkPath = "Build/Android/reflec-beat-simulator-emulator-dev.apk";
+        public const string EmulatorApkPath = "Build/Android/reflec-m-emulator-dev.apk";
 
         private const string KeystorePathVar = "RB_KEYSTORE_PATH";
         private const string KeystorePassVar = "RB_KEYSTORE_PASS";

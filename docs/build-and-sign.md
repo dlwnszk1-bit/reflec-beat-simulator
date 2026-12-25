@@ -1,6 +1,6 @@
 # Build & Sign — Android APK (M8)
 
-How to produce a reproducible, signed APK of the Reflec Beat Simulator from a
+How to produce a reproducible, signed APK of the REFLEC M from a
 clean checkout. The whole pipeline is headless: WSL2 drives the Windows Unity
 editor in batch mode.
 
@@ -23,17 +23,17 @@ build (`BuildFailedException`) if any setting has drifted:
 
 | Setting | Value |
 | --- | --- |
-| Package name | `com.neoncircuit.reflecbeat` |
+| Package name | `com.neoncircuit.reflecm` |
 | Version | `0.8.0` (versionCode `8`) |
 | Scripting backend | IL2CPP (required for ARM64) |
 | Architectures | ARM64 only |
 | Min SDK | 22 (Android 5.1) |
 | Target SDK | Automatic (highest installed) |
-| Orientation | LandscapeLeft only |
+| Orientation | portrait-first AutoRotation |
 | DSP buffer size | Best latency (`AudioManager.asset` → `m_DSPBufferSize: 1`) |
 | Sustained performance mode | On (`ProjectSettings.asset` → `AndroidEnableSustainedPerformanceMode: 1`) |
 
-To apply them by hand inside the editor: **Reflec Beat → Apply M8 Build Settings**.
+To apply them by hand inside the editor: **REFLEC M → Apply M8 Build Settings**.
 
 ## One-time keystore setup
 
@@ -88,7 +88,7 @@ The script runs Unity batch mode with
 1. Regenerates the scenes (`M1SceneBuilder.Build()`).
 2. Applies and asserts the locked settings above.
 3. Configures the keystore from the env vars.
-4. Builds `Build/Android/reflec-beat-simulator.apk` (gitignored).
+4. Builds `Build/Android/reflec-m.apk` (gitignored).
 5. Fails the build unless the APK exists and the result is `Succeeded`.
 
 `UNITY_EXE` overrides the Unity editor path if the install moves.
@@ -102,9 +102,9 @@ separate dev APK:
 ./scripts/build-android.sh --emulator
 ```
 
-Or use **Reflec Beat → Build Emulator Dev APK** in the editor. This build:
+Or use **REFLEC M → Build Emulator Dev APK** in the editor. This build:
 
-- Makes `Build/Android/reflec-beat-simulator-emulator-dev.apk` with x86_64 and
+- Makes `Build/Android/reflec-m-emulator-dev.apk` with x86_64 and
   ARM64, as a Unity development build.
 - Uses the Unity debug key. It does not need the `RB_KEY*` variables.
 - Puts the locked release settings back and checks them, also when the build
@@ -114,7 +114,7 @@ Do not release this APK. It has the same package name as the release APK, but a
 different key. Uninstall one before you install the other:
 
 ```sh
-adb uninstall com.neoncircuit.reflecbeat
+adb uninstall com.neoncircuit.reflecm
 ```
 
 This also deletes the app data on that device (charts, settings, and scores).
@@ -128,7 +128,7 @@ strictly increase for any store/sideload update flow).
 ## Verifying the APK
 
 ```sh
-apksigner verify --print-certs Build/Android/reflec-beat-simulator.apk
+apksigner verify --print-certs Build/Android/reflec-m.apk
 ```
 
 (`apksigner` ships with the Android SDK build-tools, e.g. under Unity's
@@ -138,7 +138,7 @@ apksigner verify --print-certs Build/Android/reflec-beat-simulator.apk
 Check for unexpected permissions:
 
 ```sh
-unzip -p Build/Android/reflec-beat-simulator.apk AndroidManifest.xml | strings | grep -i permission
+unzip -p Build/Android/reflec-m.apk AndroidManifest.xml | strings | grep -i permission
 ```
 
 The game needs no runtime permissions; the manifest should only carry what

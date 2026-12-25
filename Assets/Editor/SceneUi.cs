@@ -45,9 +45,9 @@ namespace ReflecBeatSimulator.EditorTools
             var group = root.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
 
-            Label(root, "ComboLabel", "Combo", TopLeft, new Vector2(48f, -52f), new Vector2(280f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
+            Label(root, "ComboLabel", "콤보", TopLeft, new Vector2(48f, -52f), new Vector2(280f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
             Text combo = Label(root, "ComboText", "0", TopLeft, new Vector2(48f, -88f), new Vector2(290f, 110f), 92, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
-            Label(root, "ScoreLabel", "Score", TopLeft, new Vector2(48f, -230f), new Vector2(280f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
+            Label(root, "ScoreLabel", "점수", TopLeft, new Vector2(48f, -230f), new Vector2(280f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
             Text score = Label(root, "ScoreText", "0.0%", TopLeft, new Vector2(48f, -268f), new Vector2(290f, 60f), 48, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
 
             Text judgment = Label(root, "JudgmentText", string.Empty, BottomCenter, new Vector2(0f, 80f), new Vector2(400f, 100f), 56, TextAnchor.MiddleCenter, DefaultVisualTheme.TextPrimary, bold: true);
@@ -64,8 +64,8 @@ namespace ReflecBeatSimulator.EditorTools
         {
             GameObject root = Stretch(canvas, "DuelPanel");
 
-            (Text playerHp, Slider playerBar) = HpBar(root, "Player", "You", -52f, DefaultVisualTheme.Player);
-            (Text rivalHp, Slider rivalBar) = HpBar(root, "Rival", "Rival", -184f, DefaultVisualTheme.Rival);
+            (Text playerHp, Slider playerBar) = HpBar(root, "Player", "플레이어", -52f, DefaultVisualTheme.Player);
+            (Text rivalHp, Slider rivalBar) = HpBar(root, "라이벌", "라이벌", -184f, DefaultVisualTheme.Rival);
 
             Image back = Shape(root, "ReflectTrack", _assets.Disc, BottomRight, new Vector2(-58f, 170f), new Vector2(244f, 244f), DefaultVisualTheme.Track);
             Image ring = Shape(back.gameObject, "GaugeRing", _assets.Disc, Center, Vector2.zero, new Vector2(244f, 244f), DefaultVisualTheme.Accent);
@@ -99,15 +99,15 @@ namespace ReflecBeatSimulator.EditorTools
             GameObject menu = Stretch(root, "PauseMenu");
             menu.AddComponent<Image>().color = DefaultVisualTheme.Dimmer;
             GameObject panel = Shape(menu, "PausePanel", _assets.Rounded, Center, Vector2.zero, new Vector2(744f, 660f), DefaultVisualTheme.Surface).gameObject;
-            Label(panel, "TitleText", "Paused", TopLeft, new Vector2(64f, -56f), new Vector2(616f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
+            Label(panel, "TitleText", "일시정지", TopLeft, new Vector2(64f, -56f), new Vector2(616f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
             Text song = Label(panel, "SongText", "Song", TopLeft, new Vector2(64f, -136f), new Vector2(616f, 48f), 34, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
             song.resizeTextForBestFit = true;
             song.resizeTextMinSize = 20;
             song.resizeTextMaxSize = 34;
             song.verticalOverflow = VerticalWrapMode.Truncate;
-            Button resume = TextButton(panel, "ResumeButton", "Resume", TopLeft, new Vector2(64f, -236f), new Vector2(616f, 104f), accent: true);
-            Button retry = TextButton(panel, "RetryButton", "Retry", TopLeft, new Vector2(64f, -364f), new Vector2(616f, 104f), accent: false);
-            Button songList = TextButton(panel, "SongListButton", "Choose a song", TopLeft, new Vector2(64f, -492f), new Vector2(616f, 104f), accent: false);
+            Button resume = TextButton(panel, "ResumeButton", "계속하기", TopLeft, new Vector2(64f, -236f), new Vector2(616f, 104f), accent: true);
+            Button retry = TextButton(panel, "RetryButton", "다시하기", TopLeft, new Vector2(64f, -364f), new Vector2(616f, 104f), accent: false);
+            Button songList = TextButton(panel, "SongListButton", "곡 선택", TopLeft, new Vector2(64f, -492f), new Vector2(616f, 104f), accent: false);
             menu.SetActive(false);
 
             GameObject countIn = Stretch(root, "CountIn");
@@ -115,7 +115,7 @@ namespace ReflecBeatSimulator.EditorTools
             veil.color = DefaultVisualTheme.CountInDimmer;
             veil.raycastTarget = false;
             Text count = Label(countIn, "CountText", "3", Center, new Vector2(0f, 150f), new Vector2(500f, 320f), 300, TextAnchor.MiddleCenter, DefaultVisualTheme.Accent, bold: true);
-            Label(countIn, "ReadyText", "Get ready", Center, new Vector2(0f, -30f), new Vector2(500f, 60f), 44, TextAnchor.MiddleCenter, DefaultVisualTheme.TextPrimary);
+            Label(countIn, "ReadyText", "준비하세요", Center, new Vector2(0f, -30f), new Vector2(500f, 60f), 44, TextAnchor.MiddleCenter, DefaultVisualTheme.TextPrimary);
             countIn.SetActive(false);
 
             var ui = root.AddComponent<PauseUI>();
@@ -139,19 +139,19 @@ namespace ReflecBeatSimulator.EditorTools
 
             Text headline = Label(panel, "HeadlineText", string.Empty, TopLeft, new Vector2(64f, -52f), new Vector2(1000f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
             Text grade = Label(panel, "GradeText", string.Empty, TopLeft, new Vector2(64f, -160f), new Vector2(480f, 250f), 210, TextAnchor.MiddleLeft, DefaultVisualTheme.Accent, bold: true);
-            Label(panel, "RateLabel", "Score", TopLeft, new Vector2(600f, -176f), new Vector2(240f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
+            Label(panel, "RateLabel", "점수", TopLeft, new Vector2(600f, -176f), new Vector2(240f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
             Text rate = Label(panel, "RateText", string.Empty, TopLeft, new Vector2(600f, -214f), new Vector2(260f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
-            Label(panel, "ComboLabel", "Max combo", TopLeft, new Vector2(860f, -176f), new Vector2(240f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
+            Label(panel, "ComboLabel", "최대 콤보", TopLeft, new Vector2(860f, -176f), new Vector2(240f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
             Text combo = Label(panel, "ComboText", string.Empty, TopLeft, new Vector2(860f, -214f), new Vector2(240f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
 
-            Text just = Count(panel, "Just", 600f, DefaultVisualTheme.GradeJust);
-            Text great = Count(panel, "Great", 730f, DefaultVisualTheme.GradeGreat);
-            Text good = Count(panel, "Good", 860f, DefaultVisualTheme.GradeGood);
-            Text miss = Count(panel, "Miss", 990f, DefaultVisualTheme.GradeMiss);
+            Text just = Count(panel, "저스트", 600f, DefaultVisualTheme.GradeJust);
+            Text great = Count(panel, "그레이트", 730f, DefaultVisualTheme.GradeGreat);
+            Text good = Count(panel, "굿", 860f, DefaultVisualTheme.GradeGood);
+            Text miss = Count(panel, "미스", 990f, DefaultVisualTheme.GradeMiss);
             Text sync = Label(panel, "SyncText", string.Empty, TopLeft, new Vector2(64f, -474f), new Vector2(1032f, 40f), 26, TextAnchor.MiddleLeft, DefaultVisualTheme.TextMuted);
 
-            Button retry = TextButton(panel, "RetryButton", "Retry", TopLeft, new Vector2(64f, -540f), new Vector2(500f, 104f), accent: false);
-            Button back = TextButton(panel, "BackButton", "Choose a song", TopLeft, new Vector2(596f, -540f), new Vector2(500f, 104f), accent: true);
+            Button retry = TextButton(panel, "RetryButton", "다시하기", TopLeft, new Vector2(64f, -540f), new Vector2(500f, 104f), accent: false);
+            Button back = TextButton(panel, "BackButton", "곡 선택", TopLeft, new Vector2(596f, -540f), new Vector2(500f, 104f), accent: true);
 
             var ui = panel.AddComponent<ResultsUI>();
             Wire(ui, ("_panel", panel), ("_panelFade", fade), ("_dimmer", dimmer), ("_headlineText", headline), ("_gradeText", grade),
@@ -164,17 +164,17 @@ namespace ReflecBeatSimulator.EditorTools
         internal (CalibrationUI ui, CalibrationBeatMarker marker) CreateCalibration(GameObject canvas)
         {
             Backdrop(canvas);
-            Label(canvas, "TitleText", "Calibrate timing", TopLeft, new Vector2(96f, -80f), new Vector2(1000f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
-            Text instruction = Label(canvas, "InstructionText", "Tap in time with the clicks.", TopLeft, new Vector2(96f, -160f), new Vector2(1200f, 50f), 34, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
+            Label(canvas, "TitleText", "타이밍 보정", TopLeft, new Vector2(96f, -80f), new Vector2(1000f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
+            Text instruction = Label(canvas, "InstructionText", "메트로놈 박자에 맞춰 화면을 터치하세요.", TopLeft, new Vector2(96f, -160f), new Vector2(1200f, 50f), 34, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
 
             Image track = Shape(canvas, "BeatRing", _assets.Disc, Center, new Vector2(0f, 90f), new Vector2(330f, 330f), DefaultVisualTheme.SurfaceSelected);
             Shape(track.gameObject, "BeatRingInner", _assets.Disc, Center, Vector2.zero, new Vector2(314f, 314f), DefaultVisualTheme.MenuBackground);
             var marker = Shape(track.gameObject, "CalibrationBeatMarker", _assets.Disc, Center, Vector2.zero, new Vector2(210f, 210f), DefaultVisualTheme.Accent)
                 .gameObject.AddComponent<CalibrationBeatMarker>();
 
-            Text last = Stat(canvas, "LastDelta", "Last tap", -440f);
-            Text average = Stat(canvas, "Average", "Average", 0f);
-            Text stored = Stat(canvas, "StoredOffset", "Saved offset", 440f);
+            Text last = Stat(canvas, "LastDelta", "최근 입력", -440f);
+            Text average = Stat(canvas, "평균", "평균", 0f);
+            Text stored = Stat(canvas, "StoredOffset", "저장된 보정값", 440f);
             Button down = TextButton(canvas, "NudgeDownButton", "-5 ms", BottomCenter, new Vector2(340f, 90f), new Vector2(180f, 84f), accent: false);
             Button up = TextButton(canvas, "NudgeUpButton", "+5 ms", BottomCenter, new Vector2(540f, 90f), new Vector2(180f, 84f), accent: false);
 
@@ -182,8 +182,8 @@ namespace ReflecBeatSimulator.EditorTools
             done.SetActive(false);
             done.AddComponent<CanvasGroup>().alpha = 0f;
             var fade = done.AddComponent<PanelFadeSlide>();
-            Button retry = TextButton(done, "RetryButton", "Retry", TopLeft, Vector2.zero, new Vector2(300f, 84f), accent: false);
-            Button finish = TextButton(done, "DoneButton", "Done", TopLeft, new Vector2(324f, 0f), new Vector2(316f, 84f), accent: true);
+            Button retry = TextButton(done, "RetryButton", "다시하기", TopLeft, Vector2.zero, new Vector2(300f, 84f), accent: false);
+            Button finish = TextButton(done, "DoneButton", "완료", TopLeft, new Vector2(324f, 0f), new Vector2(316f, 84f), accent: true);
 
             var ui = Rect(canvas, "CalibrationUI", Center, Vector2.zero, Vector2.zero).AddComponent<CalibrationUI>();
             Wire(ui, ("_instructionText", instruction), ("_lastDeltaText", last), ("_averageText", average), ("_storedOffsetText", stored),
@@ -196,24 +196,24 @@ namespace ReflecBeatSimulator.EditorTools
         {
             Backdrop(canvas);
             GameObject root = Stretch(canvas, "ChartSelectUI");
-            Text title = Label(root, "TitleText", "Choose a song", TopLeft, new Vector2(96f, -80f), new Vector2(1100f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
+            Text title = Label(root, "TitleText", "곡 선택", TopLeft, new Vector2(96f, -80f), new Vector2(1100f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
 
             RectTransform content = SongList(root);
 
             const float columnWidth = 546f;
             GameObject settings = Shape(root, "PlaySettings", _assets.Rounded, TopRight, new Vector2(-96f, -200f), new Vector2(columnWidth, 640f), DefaultVisualTheme.Surface).gameObject;
-            Label(settings, "SettingsTitle", "Play settings", TopLeft, new Vector2(44f, -36f), new Vector2(400f, 50f), 36, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
+            Label(settings, "SettingsTitle", "플레이 설정", TopLeft, new Vector2(44f, -36f), new Vector2(400f, 50f), 36, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
 
-            GameObject speed = Row(settings, "NoteSpeed", "Note speed", 0);
+            GameObject speed = Row(settings, "NoteSpeed", "노트 속도", 0);
             Button previous = TextButton(speed, "PrevButton", "<", TopRight, new Vector2(-196f, -12f), new Vector2(72f, 72f), accent: false);
             Text speedValue = Label(speed, "Value", "1.00 s", TopRight, new Vector2(-72f, -12f), new Vector2(124f, 72f), 32, TextAnchor.MiddleCenter, DefaultVisualTheme.TextPrimary, bold: true);
             Button next = TextButton(speed, "NextButton", ">", TopRight, new Vector2(0f, -12f), new Vector2(72f, 72f), accent: false);
-            Toggle autoplay = ToggleRow(settings, "AutoplayToggle", "Autoplay", 1);
-            Button rivalView = ChoiceRow(settings, "RivalView", "Rival notes", "Show", 2);
-            Toggle syncCheck = ToggleRow(settings, "SyncCheckToggle", "Sync check", 3);
-            Button calibrate = TextButton(settings, "CalibrateButton", "Calibrate timing", TopLeft, new Vector2(44f, -522f), new Vector2(columnWidth - 88f, 84f), accent: false);
+            Toggle autoplay = ToggleRow(settings, "AutoplayToggle", "자동 플레이", 1);
+            Button rivalView = ChoiceRow(settings, "RivalView", "라이벌 노트", "표시", 2);
+            Toggle syncCheck = ToggleRow(settings, "SyncCheckToggle", "싱크 확인", 3);
+            Button calibrate = TextButton(settings, "CalibrateButton", "타이밍 보정", TopLeft, new Vector2(44f, -522f), new Vector2(columnWidth - 88f, 84f), accent: false);
 
-            Button play = TextButton(root, "PlayButton", "Play", BottomRight, new Vector2(-96f, 72f), new Vector2(columnWidth, 128f), accent: true);
+            Button play = TextButton(root, "PlayButton", "플레이", BottomRight, new Vector2(-96f, 72f), new Vector2(columnWidth, 128f), accent: true);
             Text playLabel = play.GetComponentInChildren<Text>();
             playLabel.fontSize = 42;
             playLabel.resizeTextForBestFit = true;
@@ -275,7 +275,7 @@ namespace ReflecBeatSimulator.EditorTools
             Label(root, "TitleText", "Title", TopLeft, new Vector2(56f, -38f), new Vector2(760f, 60f), 48, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
             Label(root, "ArtistText", "Artist", TopLeft, new Vector2(56f, -104f), new Vector2(760f, 44f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
             Label(root, "DifficultyText", "Level 1", TopRight, new Vector2(-48f, -44f), new Vector2(240f, 44f), 34, TextAnchor.UpperRight, DefaultVisualTheme.Accent, bold: true);
-            Label(root, "BestText", "Not played", TopRight, new Vector2(-48f, -104f), new Vector2(240f, 44f), 30, TextAnchor.UpperRight, DefaultVisualTheme.TextMuted);
+            Label(root, "BestText", "아직 플레이하지 않음", TopRight, new Vector2(-48f, -104f), new Vector2(240f, 44f), 30, TextAnchor.UpperRight, DefaultVisualTheme.TextMuted);
 
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
             Object.DestroyImmediate(root);
@@ -342,7 +342,7 @@ namespace ReflecBeatSimulator.EditorTools
 
         private Toggle ToggleRow(GameObject parent, string name, string label, int index)
         {
-            Image target = TouchRow(parent, name, label, "Off", index);
+            Image target = TouchRow(parent, name, label, "꺼짐", index);
             var toggle = target.gameObject.AddComponent<Toggle>();
             toggle.transition = Selectable.Transition.None;
             toggle.targetGraphic = target;

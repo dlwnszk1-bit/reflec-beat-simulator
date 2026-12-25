@@ -1,0 +1,44 @@
+name: Build REFLEC M Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Unity Android ARM64 debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          unityVersion: 2022.3.62f3
+          targetPlatform: Android
+          buildMethod: ReflecBeatSimulator.EditorTools.AndroidBuild.BuildEmulator
+          customParameters: -nographics
+
+      - name: Verify APK exists
+        shell: bash
+        run: |
+          test -s Build/Android/reflec-m-emulator-dev.apk
+          file Build/Android/reflec-m-emulator-dev.apk
+          ls -lh Build/Android/reflec-m-emulator-dev.apk
+
+      - name: Upload REFLEC M APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: reflec-m-android-arm64-debug
+          path: Build/Android/reflec-m-emulator-dev.apk
+          if-no-files-found: error
+          retention-days: 14

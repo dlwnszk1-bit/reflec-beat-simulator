@@ -130,7 +130,7 @@ namespace ReflecBeatSimulator.UI
             if (_rivalViewLabel == null)
                 return;
 
-            _rivalViewLabel.text = view.ToString();
+            _rivalViewLabel.text = view == RivalView.Show ? "표시" : view == RivalView.Dim ? "약하게" : "숨김";
             _rivalViewLabel.color = view == RivalView.Show ? DefaultVisualTheme.TextPrimary : DefaultVisualTheme.Accent;
         }
 
@@ -263,7 +263,7 @@ namespace ReflecBeatSimulator.UI
                 _playButton.interactable = hasSong && _interactable;
 
             if (_playLabel != null)
-                _playLabel.text = hasSong ? $"Play {_titles[_selected]}" : "Play";
+                _playLabel.text = hasSong ? $"플레이  {_titles[_selected]}" : "플레이";
         }
 
         private static void ShowSelected(GameObject card, bool selected)
@@ -349,7 +349,7 @@ namespace ReflecBeatSimulator.UI
 
             void Refresh(bool isOn)
             {
-                value.text = isOn ? "On" : "Off";
+                value.text = isOn ? "켜짐" : "꺼짐";
                 value.color = isOn ? DefaultVisualTheme.Accent : DefaultVisualTheme.TextPrimary;
             }
 

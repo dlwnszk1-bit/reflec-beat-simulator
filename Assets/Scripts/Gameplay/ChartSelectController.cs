@@ -35,7 +35,7 @@ namespace ReflecBeatSimulator.Gameplay
             }
             else
             {
-                _ui?.SetTitle("Loading charts...");
+                _ui?.SetTitle("곡을 불러오는 중...");
                 ContentBootstrapper.OnBootstrapComplete += OnBootstrapComplete;
                 ContentBootstrapper.OnBootstrapFailed += OnBootstrapFailed;
             }
@@ -59,7 +59,7 @@ namespace ReflecBeatSimulator.Gameplay
         private void ShowBootstrapFailure()
         {
             RefreshList();
-            _ui?.SetTitle("Some songs are missing");
+            _ui?.SetTitle("일부 곡을 불러오지 못했습니다");
         }
 
         private void OnDestroy()
@@ -83,7 +83,7 @@ namespace ReflecBeatSimulator.Gameplay
             List<SongListEntry> songs = SongListEntry.ReadSorted(ChartRepository.DiscoverChartDirectories());
             Debug.Log($"ChartSelectController: found {songs.Count} chart directories.");
 
-            _ui?.SetTitle("Choose a song");
+            _ui?.SetTitle("곡을 선택하세요");
             _ui?.ClearButtons();
 
             // The index of a card is also the index of its folder.
@@ -97,7 +97,7 @@ namespace ReflecBeatSimulator.Gameplay
             }
 
             if (_chartDirectories.Count == 0)
-                _ui?.AddButton("No charts found", string.Empty, string.Empty, string.Empty, -1);
+                _ui?.AddButton("곡이 없습니다", string.Empty, string.Empty, string.Empty, -1);
 
             _ui?.SetInteractable(true);
         }
@@ -109,7 +109,7 @@ namespace ReflecBeatSimulator.Gameplay
                 return string.Empty;
 
             HighScoreStore.HighScoreEntry best = HighScoreStore.LoadBest(song.Directory);
-            return best != null ? $"{best.grade}  {best.achievementRate:F1}%" : "Not played";
+            return best != null ? $"{best.grade}  {best.achievementRate:F1}%" : "아직 플레이하지 않음";
         }
 
         private async void OnChartSelected(int index)
@@ -126,7 +126,7 @@ namespace ReflecBeatSimulator.Gameplay
             _isLoading = true;
             if (_ui != null)
             {
-                _ui.SetTitle("Loading...");
+                _ui.SetTitle("불러오는 중...");
                 _ui.SetInteractable(false);
             }
 
@@ -177,7 +177,7 @@ namespace ReflecBeatSimulator.Gameplay
                 {
                     Debug.LogError($"Failed to load chart from '{directory}': {ex.Message}");
                     _isLoading = false;
-                    _ui?.SetTitle("Could not open this song");
+                    _ui?.SetTitle("곡을 열 수 없습니다");
                     _ui?.SetInteractable(true);
                 }
             }

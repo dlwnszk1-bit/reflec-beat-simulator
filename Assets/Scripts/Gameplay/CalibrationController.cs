@@ -66,7 +66,7 @@ namespace ReflecBeatSimulator.Gameplay
             _metronome = new Metronome(_audioSource, _tickClip, _bpm, _startDspTime);
             _metronome.BeatStarted += OnBeatStarted;
 
-            _ui?.SetInstruction("Tap in time with the clicks.");
+            _ui?.SetInstruction("메트로놈 박자에 맞춰 화면을 터치하세요.");
             _ui?.SetAverage(null);
             _ui?.SetLastDelta(null);
             _ui?.SetDoneVisible(false);
@@ -158,7 +158,7 @@ namespace ReflecBeatSimulator.Gameplay
             RefreshStoredOffset();
 
             _ui?.SetAverage(average);
-            _ui?.SetInstruction("Calibration complete");
+            _ui?.SetInstruction("보정 완료");
             _ui?.SetDoneVisible(true);
 
             Debug.Log($"Calibration finished. Average delta: {average:F4} s");

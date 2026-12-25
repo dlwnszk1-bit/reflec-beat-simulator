@@ -58,7 +58,7 @@ namespace ReflecBeatSimulator.UI
 
             if (_gaugeText != null)
             {
-                _gaugeText.text = ready ? "Ready" : $"{Mathf.FloorToInt(fraction * 100f)}%";
+                _gaugeText.text = ready ? "발사 가능" : $"{Mathf.FloorToInt(fraction * 100f)}%";
                 _gaugeText.color = ready ? DefaultVisualTheme.TextOnAccent : DefaultVisualTheme.TextMuted;
             }
 

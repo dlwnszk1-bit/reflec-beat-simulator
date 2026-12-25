@@ -1,4 +1,4 @@
-# Authoring charts for Reflec Beat Simulator
+# Authoring charts for REFLEC M
 
 This guide describes how to create a `*.rbchart.json` chart from scratch and preview it inside the Unity editor. You do **not** need to write any code.
 
@@ -55,9 +55,9 @@ A typical fan track pack looks like: chart JSON + audio (+ optional cover art la
 
 ### Finding `persistentDataPath`
 
-- **Unity Editor on Windows:** `C:\Users\<you>\AppData\LocalLow\neoncircuit\Reflec Beat Simulator`
-- **Unity Editor on Linux:** `~/.config/unity3d/neoncircuit/Reflec Beat Simulator`
-- **Android:** `/storage/emulated/0/Android/data/com.neoncircuit.reflecbeat/files/`
+- **Unity Editor on Windows:** `C:\Users\<you>\AppData\LocalLow\neoncircuit\REFLEC M`
+- **Unity Editor on Linux:** `~/.config/unity3d/neoncircuit/REFLEC M`
+- **Android:** `/storage/emulated/0/Android/data/com.neoncircuit.reflecm/files/`
 
 If you start Unity on Windows from WSL, use the Windows path.
 

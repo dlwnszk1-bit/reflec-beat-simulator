@@ -15,16 +15,16 @@ namespace ReflecBeatSimulator.EditorTools
     public static class BuildConfig
     {
         /// <summary>Locked Android application identifier (package name).</summary>
-        public const string ApplicationIdentifier = "com.neoncircuit.reflecbeat";
+        public const string ApplicationIdentifier = "com.neoncircuit.reflecm";
 
         /// <summary>Locked human-readable version string.</summary>
-        public const string BundleVersion = "0.8.0";
+        public const string BundleVersion = "1.0.0";
 
         /// <summary>Locked Android versionCode. Bump manually per released APK.</summary>
-        public const int BundleVersionCode = 8;
+        public const int BundleVersionCode = 10;
 
-        private const string CompanyName = "neoncircuit";
-        private const string ProductName = "Reflec Beat Simulator";
+        private const string CompanyName = "Neon Circuit";
+        private const string ProductName = "REFLEC M";
         private const string ProjectSettingsPath = "ProjectSettings/ProjectSettings.asset";
         private const string AudioManagerPath = "ProjectSettings/AudioManager.asset";
 
@@ -49,11 +49,15 @@ namespace ReflecBeatSimulator.EditorTools
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             PlayerSettings.Android.bundleVersionCode = BundleVersionCode;
 
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.allowedAutorotateToPortrait = true;
+            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+            PlayerSettings.allowedAutorotateToLandscapeRight = true;
 
             AssetDatabase.SaveAssets();
             Debug.Log($"BuildConfig: applied M8 settings ({ApplicationIdentifier}, IL2CPP/ARM64, " +
-                      $"v{BundleVersion} code {BundleVersionCode}, LandscapeLeft).");
+                      $"v{BundleVersion} code {BundleVersionCode}, AutoRotation).");
         }
 
         /// <summary>
@@ -74,8 +78,8 @@ namespace ReflecBeatSimulator.EditorTools
                 $"bundleVersionCode must be {BundleVersionCode}");
             Require(PlayerSettings.bundleVersion == BundleVersion,
                 $"bundleVersion must be {BundleVersion}");
-            Require(PlayerSettings.defaultInterfaceOrientation == UIOrientation.LandscapeLeft,
-                "orientation must be locked to LandscapeLeft");
+            Require(PlayerSettings.defaultInterfaceOrientation == UIOrientation.AutoRotation,
+                "orientation must allow automatic rotation");
             Require(ReadYamlInt(ProjectSettingsPath, "AndroidEnableSustainedPerformanceMode") == 1,
                 "sustained performance mode must be enabled (ProjectSettings.asset)");
             Require(ReadYamlInt(AudioManagerPath, "m_DSPBufferSize") == RequiredDspBufferSize,

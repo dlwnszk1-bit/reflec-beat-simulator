@@ -30,6 +30,13 @@ namespace ReflecBeatSimulator.Gameplay
             Application.targetFrameRate = _targetFrameRate;
             QualitySettings.vSyncCount = _vSyncCount;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
+
+            // The playfield and menus adapt to both phone portrait and tablet landscape.
+            Screen.orientation = ScreenOrientation.AutoRotation;
+            Screen.autorotateToPortrait = true;
+            Screen.autorotateToPortraitUpsideDown = false;
+            Screen.autorotateToLandscapeLeft = true;
+            Screen.autorotateToLandscapeRight = true;
         }
     }
 }

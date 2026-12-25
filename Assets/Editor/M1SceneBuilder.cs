@@ -35,8 +35,8 @@ namespace ReflecBeatSimulator.EditorTools
         private const string HitRingSpritePath = "Assets/Sprites/HitRing.png";
         private const string DiscSpritePath = "Assets/Sprites/Disc.png";
         private const string RoundedSpritePath = "Assets/Sprites/Rounded.png";
-        private const string RegularFontPath = "Assets/Fonts/Outfit-Regular.ttf";
-        private const string BoldFontPath = "Assets/Fonts/Outfit-Bold.ttf";
+        private const string RegularFontPath = "Assets/Fonts/NotoSansKR-Regular.otf";
+        private const string BoldFontPath = "Assets/Fonts/NotoSansKR-Bold.otf";
         private const string RingMaterialPath = "Assets/Materials/NoteRing.mat";
 
         private static readonly string[] OldPrototypeScripts =
@@ -328,6 +328,7 @@ namespace ReflecBeatSimulator.EditorTools
             camera.farClipPlane = 1000f;
 
             go.AddComponent<AudioListener>();
+            go.AddComponent<ResponsiveMobileLayout>();
         }
 
         private static void CreateTransitionManager()
@@ -475,7 +476,9 @@ namespace ReflecBeatSimulator.EditorTools
             var scaler = go.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.35f;
 
+            go.AddComponent<ResponsiveMobileLayout>();
             go.AddComponent<GraphicRaycaster>();
             return go;
         }

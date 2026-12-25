@@ -1,8 +1,10 @@
-# Reflec Beat Simulator
+# REFLEC M
 
-A fan-made, clean-room rhythm game for Android tablets inspired by Konami's *Reflec Beat* (2010–2020). Notes glide toward a judgment line and are tapped the instant they cross it. The entire product depends on one feeling: **taps landing exactly on the beat.**
+A personal-use touch rhythm game for Android tablets and phones. The primary target is portrait mode on the Lenovo Legion Tab Y700 Gen 4. Notes glide toward a judgment line and are tapped the instant they cross it. The entire product depends on one feeling: **taps landing exactly on the beat.**
 
 ## Status
+
+- Personal build name: **REFLEC M**. Primary device: **Lenovo Legion Tab Y700 Gen 4**, portrait mode.
 
 - **M0 — Calibration spike**: complete (editor scenes wired, device verification pending).
 - **M1 — Playable baseline**: complete (tap notes, judgment, scoring, results).
@@ -13,7 +15,7 @@ A fan-made, clean-room rhythm game for Android tablets inspired by Konami's *Ref
 - **M6 — Persistence & session flow**: complete. Saved gameplay settings, per-chart high scores shown in chart select, and Retry/Back navigation from results.
 - **M7 — Visual feel & transitions**: complete. Chart-select redesign, scene/UI transitions, note visibility and hit feedback polish.
 - **Original visual identity**: complete. The "Afterimage" look: dark surfaces, and notes that leave a trail of light. One look for all screens. Inspired by Reflec Beat's gameplay concept — not a Konami visual clone.
-- **M8 — Device verification & build hardening**: build half complete. Locked Android settings (package name, IL2CPP/ARM64, LandscapeLeft, Best-latency DSP), reproducible signed-APK pipeline (`./scripts/build-android.sh`, see `docs/build-and-sign.md`), headless EditMode runner (`./scripts/run-editmode-tests.sh`). The Android checks started on 2026-12-23 (`docs/device-verification.md`). The checks that need a tablet wait for a device.
+- **M8 — Device verification & build hardening**: build half complete. Locked Android settings (package name, IL2CPP/ARM64, portrait-first AutoRotation, Best-latency DSP), reproducible signed-APK pipeline (`./scripts/build-android.sh`, see `docs/build-and-sign.md`), headless EditMode runner (`./scripts/run-editmode-tests.sh`). The Android checks started on 2026-12-23 (`docs/device-verification.md`). Portrait layout support for the Lenovo Legion Tab Y700 Gen 4 is now included; final checks still require the physical tablet.
 
 ## Legal note
 
@@ -26,7 +28,7 @@ This project reimplements the gameplay concept only. It does **not** include any
   by The Outfit Project Authors.
 - **Music and charts:** [CC BY 4.0](./LICENSE-CC-BY-4.0). This is
   `Assets/StreamingAssets/charts/` and `Assets/Audio/PlaceholderBeat.wav`. If you
-  share them, give credit, for example: "Music and charts from Reflec Beat Simulator
+  share them, give credit, for example: "Music and charts from REFLEC M
   by neoncircuit, CC BY 4.0". Also give a link to the license, and say if you
   changed them.
 
@@ -98,12 +100,12 @@ click. If your taps were not even, click **Retry**.
 
 ```sh
 export RB_KEYSTORE_PATH=... RB_KEYSTORE_PASS=... RB_KEYALIAS_NAME=... RB_KEYALIAS_PASS=...
-./scripts/build-android.sh   # → Build/Android/reflec-beat-simulator.apk
+./scripts/build-android.sh   # → Build/Android/reflec-m.apk
 ```
 
 This regenerates the scenes, applies the locked player settings
-(`Reflec Beat/Apply M8 Build Settings`: package `com.neoncircuit.reflecbeat`,
-IL2CPP/ARM64, LandscapeLeft, Best-latency DSP), signs the APK, and fails if any
+(`Reflec Beat/Apply M8 Build Settings`: package `com.neoncircuit.reflecm`,
+IL2CPP/ARM64, portrait-first AutoRotation, Best-latency DSP), signs the APK, and fails if any
 locked setting has drifted.
 
 **Manual editor build**:

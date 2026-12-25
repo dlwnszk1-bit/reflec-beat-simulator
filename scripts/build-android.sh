@@ -11,7 +11,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APK="$REPO_ROOT/Build/Android/reflec-beat-simulator.apk"
+APK="$REPO_ROOT/Build/Android/reflec-m.apk"
 METHOD="AndroidBuild.Build"
 KIND="Signed"
 EMULATOR=false
@@ -20,7 +20,7 @@ case "${1:-}" in
     "") ;;
     --emulator)
         EMULATOR=true
-        APK="$REPO_ROOT/Build/Android/reflec-beat-simulator-emulator-dev.apk"
+        APK="$REPO_ROOT/Build/Android/reflec-m-emulator-dev.apk"
         METHOD="AndroidBuild.BuildEmulator"
         KIND="Emulator dev"
         ;;
