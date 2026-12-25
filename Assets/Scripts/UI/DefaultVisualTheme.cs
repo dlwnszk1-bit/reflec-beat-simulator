@@ -11,34 +11,34 @@ namespace ReflecBeatSimulator.UI
     public static class DefaultVisualTheme
     {
         // --- Surfaces ---
-        public static readonly Color Background = Rgb(0x070A15);
-        public static readonly Color MenuBackground = Rgb(0x0B0F1E);
-        public static readonly Color PlayfieldBackground = Rgb(0x0B0F1E);
-        public static readonly Color Surface = Rgb(0x131A33);
-        public static readonly Color SurfaceSelected = Rgb(0x1B2550);
-        public static readonly Color Divider = Rgb(0x26315C);
-        public static readonly Color Track = Rgb(0x1B2550);
-        public static readonly Color Dimmer = Rgb(0x070A15, 0.78f);
-        public static readonly Color CountInDimmer = Rgb(0x070A15, 0.45f);
-        public static readonly Color Beam = Rgb(0x5B7CFF, 0.22f);
+        public static readonly Color Background = Rgb(0x05030D);
+        public static readonly Color MenuBackground = Rgb(0x0B0718);
+        public static readonly Color PlayfieldBackground = Rgb(0x070511);
+        public static readonly Color Surface = Rgb(0x17102D);
+        public static readonly Color SurfaceSelected = Rgb(0x2B1651);
+        public static readonly Color Divider = Rgb(0x4A2C78);
+        public static readonly Color Track = Rgb(0x241443);
+        public static readonly Color Dimmer = Rgb(0x05030D, 0.82f);
+        public static readonly Color CountInDimmer = Rgb(0x05030D, 0.5f);
+        public static readonly Color Beam = Rgb(0xB04CFF, 0.24f);
 
         // --- Text ---
         public static readonly Color TextPrimary = Rgb(0xF2F5FF);
-        public static readonly Color TextMuted = Rgb(0x9AA8D6);
-        public static readonly Color TextOnAccent = Rgb(0x0B0F1E);
+        public static readonly Color TextMuted = Rgb(0xB6A8D6);
+        public static readonly Color TextOnAccent = Rgb(0x10071D);
 
         // --- Accents ---
-        public static readonly Color Accent = Rgb(0xFFC857);
-        public static readonly Color Player = Rgb(0x3D9BFF);
-        public static readonly Color Rival = Rgb(0xFF4A5E);
+        public static readonly Color Accent = Rgb(0xFFE66D);
+        public static readonly Color Player = Rgb(0x38D9FF);
+        public static readonly Color Rival = Rgb(0xFF4AA8);
 
         // --- Playfield ---
-        public static readonly Color JudgmentLine = Rgb(0xF2F5FF);
-        public static readonly Color JudgmentLineGlow = Rgb(0x5B7CFF, 0.28f);
-        public static readonly Color Wall = Rgb(0x5B7CFF);
-        public static readonly Color TopCircle = Rgb(0x2E8F63);
-        public static readonly Color RivalLineGlow = Rgb(0xFF4A5E, 0.3f);
-        public static readonly Color RivalCircle = Rgb(0xFF4A5E, 0.5f);
+        public static readonly Color JudgmentLine = Rgb(0xF7F4FF);
+        public static readonly Color JudgmentLineGlow = Rgb(0xB04CFF, 0.34f);
+        public static readonly Color Wall = Rgb(0x6EEBFF);
+        public static readonly Color TopCircle = Rgb(0x59F0B4);
+        public static readonly Color RivalLineGlow = Rgb(0xFF4AA8, 0.34f);
+        public static readonly Color RivalCircle = Rgb(0xFF4AA8, 0.56f);
 
         // --- Notes. The color shows whose note it is, and the shape shows its type. ---
         public static readonly Color NoteGold = Accent;

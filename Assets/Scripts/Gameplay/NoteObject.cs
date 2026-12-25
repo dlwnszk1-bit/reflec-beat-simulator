@@ -45,6 +45,8 @@ namespace ReflecBeatSimulator.Gameplay
         private const float LinkAlpha = 0.9f;
 
         private LineRenderer _link;
+        private LineRenderer _outerRing;
+        private LineRenderer _innerRing;
         private Note _nextNote;
         private NotePath _nextPath;
         private LineRenderer _tail;
@@ -120,6 +122,8 @@ namespace ReflecBeatSimulator.Gameplay
             }
 
             TintTrail();
+            CreateVisualRings();
+            UpdateVisualRings(0.0);
         }
 
         /// <summary>Draws a line from this note to the next one. Call it after <see cref="Initialize"/>.</summary>
@@ -149,6 +153,7 @@ namespace ReflecBeatSimulator.Gameplay
 
             float progress = ProgressOf(_note.TimeSec, songTime);
             transform.position = GetPositionAt(progress);
+            UpdateVisualRings(songTime);
             UpdateLink(songTime);
             if (_note.Type == NoteType.Long)
                 UpdateTail(progress, songTime, inputOffsetSec);
@@ -227,6 +232,62 @@ namespace ReflecBeatSimulator.Gameplay
         {
             if (_link != null)
                 _link.enabled = false;
+        }
+
+        private void CreateVisualRings()
+        {
+            if (_outerRing != null || _trailMaterial == null)
+                return;
+
+            _outerRing = CreateRing("OuterGlow", 48, 0.58f, 0.065f, 3);
+            _innerRing = CreateRing("InnerRing", 48, 0.43f, 0.026f, 4);
+        }
+
+        private LineRenderer CreateRing(string ringName, int points, float radius, float width, int order)
+        {
+            GameObject go = new GameObject(ringName);
+            go.transform.SetParent(transform, false);
+            LineRenderer ring = go.AddComponent<LineRenderer>();
+            ring.useWorldSpace = false;
+            ring.loop = true;
+            ring.positionCount = points;
+            ring.startWidth = width;
+            ring.endWidth = width;
+            ring.sharedMaterial = _trailMaterial;
+            ring.sortingOrder = order;
+            for (int i = 0; i < points; i++)
+            {
+                float angle = i * Mathf.PI * 2f / points;
+                ring.SetPosition(i, new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius);
+            }
+            return ring;
+        }
+
+        private void UpdateVisualRings(double songTime)
+        {
+            if (_outerRing == null || _innerRing == null)
+                return;
+
+            float pulse = 1f + 0.06f * Mathf.Sin((float)songTime * Mathf.PI * 8f);
+            _outerRing.transform.localScale = Vector3.one * pulse;
+            _innerRing.transform.localScale = Vector3.one * (1f + 0.035f * Mathf.Sin((float)songTime * Mathf.PI * 12f + 0.8f));
+
+            Color outer = _ownerColor;
+            outer.a *= 0.52f;
+            Color inner = Color.Lerp(Color.white, _ownerColor, 0.55f);
+            inner.a = 0.95f;
+            _outerRing.startColor = outer;
+            _outerRing.endColor = outer;
+            _innerRing.startColor = inner;
+            _innerRing.endColor = inner;
+        }
+
+        private void HideVisualRings()
+        {
+            if (_outerRing != null)
+                _outerRing.enabled = false;
+            if (_innerRing != null)
+                _innerRing.enabled = false;
         }
 
         private void CreateTail()
@@ -338,6 +399,7 @@ namespace ReflecBeatSimulator.Gameplay
             HideTrail();
             HideTail();
             HideLink();
+            HideVisualRings();
             StartCoroutine(HitEffectCoroutine());
         }
 
@@ -362,6 +424,10 @@ namespace ReflecBeatSimulator.Gameplay
             HideTrail();
             HideTail();
             HideLink();
+            if (_outerRing != null)
+                _outerRing.enabled = true;
+            if (_innerRing != null)
+                _innerRing.enabled = true;
         }
 
         /// <summary>Locks the note at the judgment line while a long note is being held.</summary>

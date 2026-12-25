@@ -54,6 +54,7 @@ namespace ReflecBeatSimulator.Gameplay
         private double _lastRivalTimeSec;
         private DuelState _duelState;
         private ReflectShot _reflectShot;
+        private readonly List<ReflectShot> _rallyShots = new List<ReflectShot>();
         private float _lastHitX = 0.5f;
         private CpuRival _cpuRival;
 
@@ -521,6 +522,14 @@ namespace ReflecBeatSimulator.Gameplay
             if (_isDuel && !note.IsRival)
                 _duelState.OnPlayerJudgment(note, grade);
 
+            if (_isDuel && !note.IsRival && grade != Judgment.Miss)
+            {
+                double rallyTime = _songClock != null
+                    ? _songClock.Tick(Time.unscaledTimeAsDouble)
+                    : note.TimeSec;
+                LaunchRallyShot(NotePathPlanner.TargetX(note), rallyTime);
+            }
+
             _gameplayUI?.SetScore(_score);
 
             Vector3? judgmentWorldPos = null;
@@ -742,10 +751,33 @@ namespace ReflecBeatSimulator.Gameplay
             _reflectShot.Launch(_lastHitX, songTime, _playfield.RivalOpacity < 1f ? DimShotOpacity : 1f);
         }
 
+        /// <summary>Launches the visual puck that returns a successful player hit to the CPU side.</summary>
+        private void LaunchRallyShot(float startX, double songTime)
+        {
+            if (_playfield == null || !_playfield.HasRivalSide || _tapNotePrefab == null)
+                return;
+
+            NoteObject note = _tapNotePrefab.GetComponent<NoteObject>();
+            if (note == null)
+                return;
+
+            ReflectShot shot = ReflectShot.Create(_playfield, note.TrailSprite, note.TrailMaterial);
+            shot.Launch(startX, songTime, _playfield.RivalOpacity < 1f ? DimShotOpacity * 0.8f : 0.8f);
+            _rallyShots.Add(shot);
+        }
+
         private void StopVisualEffects()
         {
             if (_reflectShot != null)
                 _reflectShot.Stop();
+
+            foreach (ReflectShot shot in _rallyShots)
+            {
+                if (shot != null)
+                    shot.Stop();
+            }
+            _rallyShots.Clear();
+
             if (_playfield != null)
                 _playfield.StopWallSparks();
         }
@@ -753,10 +785,33 @@ namespace ReflecBeatSimulator.Gameplay
         private void UpdateReflectShot(double songTime)
         {
             if (_reflectShot == null || !_reflectShot.UpdatePosition(songTime))
+            {
+                UpdateRallyShots(songTime);
                 return;
+            }
 
             _playfield.FlashRivalLine(DefaultVisualTheme.Accent);
             SyncDuelUI();
+            UpdateRallyShots(songTime);
+        }
+
+        private void UpdateRallyShots(double songTime)
+        {
+            for (int i = _rallyShots.Count - 1; i >= 0; i--)
+            {
+                ReflectShot shot = _rallyShots[i];
+                if (shot == null || !shot.IsActive)
+                {
+                    if (shot != null)
+                        Destroy(shot.gameObject);
+                    _rallyShots.RemoveAt(i);
+                    continue;
+                }
+
+                bool landed = shot.UpdatePosition(songTime);
+                if (landed)
+                    _playfield.FlashRivalLine(DefaultVisualTheme.Player);
+            }
         }
 
         /// <summary>

@@ -38,6 +38,9 @@ namespace ReflecBeatSimulator.Gameplay
         /// <summary>True from the launch until the shot gets to the rival's line.</summary>
         public bool IsInFlight { get; private set; }
 
+        /// <summary>True while the shot or its landing burst is visible.</summary>
+        public bool IsActive => _isActive;
+
         /// <summary>Makes a shot that is not on the screen.</summary>
         /// <param name="playfield">The playfield that the shot moves on.</param>
         /// <param name="sprite">A round image.</param>

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,6 +16,7 @@ namespace ReflecBeatSimulator.Gameplay
         private readonly List<string> _chartDirectories = new List<string>();
         private bool _isLoading;
         private CancellationTokenSource _loadCts;
+        private CancellationTokenSource _importCts;
 
         private void Start()
         {
@@ -27,6 +29,7 @@ namespace ReflecBeatSimulator.Gameplay
             if (ContentBootstrapper.IsComplete)
             {
                 RefreshList();
+                _ = IndexImportedSongsAsync();
             }
             else if (ContentBootstrapper.HasFailed)
             {
@@ -46,6 +49,7 @@ namespace ReflecBeatSimulator.Gameplay
             ContentBootstrapper.OnBootstrapComplete -= OnBootstrapComplete;
             ContentBootstrapper.OnBootstrapFailed -= OnBootstrapFailed;
             RefreshList();
+            _ = IndexImportedSongsAsync();
         }
 
         private void OnBootstrapFailed()
@@ -76,6 +80,40 @@ namespace ReflecBeatSimulator.Gameplay
             _loadCts?.Cancel();
             _loadCts?.Dispose();
             _loadCts = null;
+            _importCts?.Cancel();
+            _importCts?.Dispose();
+            _importCts = null;
+        }
+
+        private async Task IndexImportedSongsAsync()
+        {
+            _importCts?.Cancel();
+            _importCts?.Dispose();
+            var cts = new CancellationTokenSource();
+            _importCts = cts;
+
+            try
+            {
+                int created = await ImportedSongIndexer.IndexAsync(cts.Token);
+                if (created > 0 && _importCts == cts)
+                    RefreshList();
+            }
+            catch (OperationCanceledException)
+            {
+                // Scene changed or another indexing pass replaced this one.
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"ChartSelectController: imported song scan failed: {ex.Message}");
+            }
+            finally
+            {
+                if (_importCts == cts)
+                {
+                    cts.Dispose();
+                    _importCts = null;
+                }
+            }
         }
 
         private void RefreshList()
