@@ -38,6 +38,7 @@ namespace ReflecBeatSimulator.EditorTools
         private const string RegularFontPath = "Assets/Fonts/NotoSansKR-Regular.otf";
         private const string BoldFontPath = "Assets/Fonts/NotoSansKR-Bold.otf";
         private const string RingMaterialPath = "Assets/Materials/NoteRing.mat";
+        private const string MascotPath = "Assets/Art/reflec-m-mascot.png";
 
         private static readonly string[] OldPrototypeScripts =
         {
@@ -90,12 +91,15 @@ namespace ReflecBeatSimulator.EditorTools
                 return;
             }
 
+            Sprite mascotSprite = EnsureMascotSprite();
+
             var ui = new SceneUi(new SceneUi.Assets
             {
                 Regular = AssetDatabase.LoadAssetAtPath<Font>(RegularFontPath),
                 Bold = AssetDatabase.LoadAssetAtPath<Font>(BoldFontPath),
                 Rounded = roundedSprite,
-                Disc = discSprite
+                Disc = discSprite,
+                Mascot = mascotSprite
             });
             AudioClip clip = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioClipPath);
             if (clip == null)
@@ -126,6 +130,24 @@ namespace ReflecBeatSimulator.EditorTools
                 Directory.CreateDirectory(path);
                 AssetDatabase.ImportAsset(path);
             }
+        }
+
+        private static Sprite EnsureMascotSprite()
+        {
+            if (!File.Exists(MascotPath))
+                return null;
+
+            AssetDatabase.ImportAsset(MascotPath, ImportAssetOptions.ForceUpdate);
+            if (AssetImporter.GetAtPath(MascotPath) is TextureImporter importer && importer.textureType != TextureImporterType.Sprite)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = true;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(MascotPath);
         }
 
         /// <summary>Draws a white shape, saves it as a PNG, and imports it as a sprite.</summary>
@@ -429,7 +451,8 @@ namespace ReflecBeatSimulator.EditorTools
             CreateTransitionManager();
             CreateApplicationBootstrapper();
 
-            ChartSelectUI ui = sceneUi.CreateChartSelect(CreateCanvas("Canvas"), $"{PrefabsPath}/ChartButton.prefab");
+            GameObject canvas = CreateCanvas("Canvas");
+            ChartSelectUI ui = sceneUi.CreateChartSelect(canvas, $"{PrefabsPath}/ChartButton.prefab");
 
             var controllerGo = new GameObject("ChartSelectController");
             var controller = controllerGo.AddComponent<ChartSelectController>();
@@ -437,6 +460,15 @@ namespace ReflecBeatSimulator.EditorTools
             {
                 so.FindProperty("_ui").objectReferenceValue = ui;
                 so.ApplyModifiedProperties();
+            }
+            AndroidSongPicker picker = canvas.GetComponent<AndroidSongPicker>();
+            if (picker != null)
+            {
+                using (var so = new SerializedObject(picker))
+                {
+                    so.FindProperty("_chartSelectController").objectReferenceValue = controller;
+                    so.ApplyModifiedProperties();
+                }
             }
 
             var bootstrapperGo = new GameObject("ContentBootstrapper");

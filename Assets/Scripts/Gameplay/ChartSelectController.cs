@@ -140,6 +140,13 @@ namespace ReflecBeatSimulator.Gameplay
             _ui?.SetInteractable(true);
         }
 
+        /// <summary>Re-scans the imports folder after the Android file picker copies a song.</summary>
+        public void RefreshImportedSongs()
+        {
+            RefreshList();
+            _ = IndexImportedSongsAsync();
+        }
+
         /// <summary>Returns the text for the best result of a song. It is empty if the chart cannot be read.</summary>
         private static string BestText(SongListEntry song)
         {

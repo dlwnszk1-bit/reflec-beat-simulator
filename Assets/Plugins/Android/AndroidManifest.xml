@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <activity android:name="com.neoncircuit.reflecm.ReflecMUnityPlayerActivity"
+              android:exported="true"
+              android:launchMode="singleTask"
+              android:screenOrientation="unspecified" />
+  </application>
+</manifest>

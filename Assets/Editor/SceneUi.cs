@@ -20,6 +20,7 @@ namespace ReflecBeatSimulator.EditorTools
             public Font Bold;
             public Sprite Rounded;
             public Sprite Disc;
+            public Sprite Mascot;
         }
 
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
@@ -49,6 +50,13 @@ namespace ReflecBeatSimulator.EditorTools
             Text combo = Label(root, "ComboText", "0", TopLeft, new Vector2(48f, -88f), new Vector2(290f, 110f), 92, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
             Label(root, "ScoreLabel", "점수", TopLeft, new Vector2(48f, -230f), new Vector2(280f, 40f), 30, TextAnchor.UpperLeft, DefaultVisualTheme.TextMuted);
             Text score = Label(root, "ScoreText", "0.0%", TopLeft, new Vector2(48f, -268f), new Vector2(290f, 60f), 48, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
+            if (_assets.Mascot != null)
+            {
+                Image mascot = Shape(root, "Mascot", _assets.Mascot, TopRight, new Vector2(-72f, -28f), new Vector2(250f, 250f), Color.white);
+                mascot.preserveAspect = true;
+                mascot.raycastTarget = false;
+            }
+            Label(root, "ModeBadge", "NEON DUEL  •  165Hz READY", TopRight, new Vector2(-360f, -42f), new Vector2(260f, 34f), 20, TextAnchor.UpperRight, DefaultVisualTheme.Player, bold: true);
 
             Text judgment = Label(root, "JudgmentText", string.Empty, BottomCenter, new Vector2(0f, 80f), new Vector2(400f, 100f), 56, TextAnchor.MiddleCenter, DefaultVisualTheme.TextPrimary, bold: true);
             judgment.rectTransform.pivot = Center;
@@ -197,6 +205,12 @@ namespace ReflecBeatSimulator.EditorTools
             Backdrop(canvas);
             GameObject root = Stretch(canvas, "ChartSelectUI");
             Text title = Label(root, "TitleText", "곡 선택", TopLeft, new Vector2(96f, -80f), new Vector2(1100f, 80f), 60, TextAnchor.UpperLeft, DefaultVisualTheme.TextPrimary, bold: true);
+            if (_assets.Mascot != null)
+            {
+                Image mascot = Shape(root, "Mascot", _assets.Mascot, TopRight, new Vector2(-88f, -82f), new Vector2(280f, 280f), Color.white);
+                mascot.preserveAspect = true;
+                mascot.raycastTarget = false;
+            }
 
             RectTransform content = SongList(root);
 
@@ -212,6 +226,7 @@ namespace ReflecBeatSimulator.EditorTools
             Button rivalView = ChoiceRow(settings, "RivalView", "라이벌 노트", "표시", 2);
             Toggle syncCheck = ToggleRow(settings, "SyncCheckToggle", "싱크 확인", 3);
             Button calibrate = TextButton(settings, "CalibrateButton", "타이밍 보정", TopLeft, new Vector2(44f, -522f), new Vector2(columnWidth - 88f, 84f), accent: false);
+            Button importButton = TextButton(settings, "ImportButton", "＋ 기기에서 음원 가져오기", TopLeft, new Vector2(44f, -430f), new Vector2(columnWidth - 88f, 84f), accent: true);
 
             Button play = TextButton(root, "PlayButton", "플레이", BottomRight, new Vector2(-96f, 72f), new Vector2(columnWidth, 128f), accent: true);
             Text playLabel = play.GetComponentInChildren<Text>();
@@ -224,6 +239,8 @@ namespace ReflecBeatSimulator.EditorTools
             Wire(ui, ("_titleText", title), ("_content", content), ("_chartButtonPrefab", CreateSongCard(cardPrefabPath)), ("_autoplayToggle", autoplay),
                 ("_syncCheckToggle", syncCheck), ("_rivalViewButton", rivalView), ("_rivalViewLabel", rivalView.transform.Find("Value").GetComponent<Text>()), ("_calibrateButton", calibrate), ("_playButton", play), ("_playLabel", playLabel),
                 ("_approachTimeLabel", speedValue), ("_approachTimePrevButton", previous), ("_approachTimeNextButton", next));
+            var picker = canvas.AddComponent<AndroidSongPicker>();
+            importButton.onClick.AddListener(picker.OpenPicker);
             return ui;
         }
 

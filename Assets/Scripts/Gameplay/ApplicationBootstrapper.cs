@@ -11,7 +11,7 @@ namespace ReflecBeatSimulator.Gameplay
     /// </summary>
     public sealed class ApplicationBootstrapper : MonoBehaviour
     {
-        [SerializeField] private int _targetFrameRate = 60;
+        [SerializeField] private int _targetFrameRate = 165;
         [SerializeField] private int _vSyncCount = 0;
 
         private static ApplicationBootstrapper _instance;
@@ -31,9 +31,10 @@ namespace ReflecBeatSimulator.Gameplay
             QualitySettings.vSyncCount = _vSyncCount;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
-            // The playfield and menus adapt to both phone portrait and tablet landscape.
-            Screen.orientation = ScreenOrientation.AutoRotation;
+            // Portrait is the REFLEC M default; rotation remains available for compatible tablets.
+            Screen.SetResolution(Screen.width, Screen.height, FullScreenMode.FullScreenWindow);
             Screen.autorotateToPortrait = true;
+            Screen.orientation = ScreenOrientation.AutoRotation;
             Screen.autorotateToPortraitUpsideDown = false;
             Screen.autorotateToLandscapeLeft = true;
             Screen.autorotateToLandscapeRight = true;
